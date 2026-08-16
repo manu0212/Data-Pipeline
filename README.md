@@ -1,6 +1,6 @@
-# Strata — AI-Powered Data Analytics Pipeline
+# FlowMind — AI-Powered Data Analytics Pipeline
 
-Strata is an AI-powered data analytics pipeline that combines **Next.js**, **FastAPI**, **Snowflake**, and **Gemini AI** to ingest data, process it into curated datasets, and answer natural-language analytical questions.
+FlowMind is an AI-powered data analytics pipeline that combines **Next.js**, **FastAPI**, **Snowflake**, and **Gemini AI** to ingest data, process it into curated datasets, and answer natural-language analytical questions.
 
 The project is designed to make data analysis easier by allowing users to ask questions such as:
 
@@ -73,7 +73,7 @@ FastAPI Backend
 ## Project Structure
 
 ```text
-strata-project/
+FlowMind-project/
 │
 ├── backend/
 │   ├── app/
