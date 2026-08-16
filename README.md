@@ -87,7 +87,7 @@ The FlowMind frontend provides a modern dashboard for managing the complete data
 
 The overview dashboard provides a high-level view of the pipeline, including data sources, curated datasets, processed rows, pipeline health, and the overall pipeline flow.
 
-![FlowMind Dashboard](docs/frontend-overview.png)
+![FlowMind Dashboard](./docs/frontend-overview.png)
 
 ## Data Ingestion
 
@@ -102,7 +102,7 @@ The ingestion workflow includes:
 * Audit log registration
 * AI-assisted data profiling
 
-![Data Ingestion](docs/frontend-ingestion.png)
+![Data Ingestion](./docs/frontend-ingestion.png)
 
 ## Data Processing
 
@@ -117,7 +117,7 @@ The curation process is responsible for:
 * Rejected-row handling
 * RAW → CURATED transformation
 
-![Data Processing](docs/frontend-processing.png)
+![Data Processing](./docs/frontend-processing.png)
 
 ## AI Analytics
 
@@ -125,7 +125,7 @@ The AI Analytics page allows users to interact with their curated data using nat
 
 The workflow converts a business question into an analytical query and returns an analyst-ready answer.
 
-![AI Analytics](docs/frontend-ai-analytics.png)
+![AI Analytics](./docs/frontend-ai-analytics.png)
 
 ## Pipeline Monitoring
 
@@ -138,7 +138,7 @@ The monitoring dashboard provides visibility into:
 * Audit history
 * Agentic monitoring
 
-![Pipeline Monitoring](docs/frontend-monitoring.png)
+![Pipeline Monitoring](./docs/frontend-monitoring.png)
 
 ---
 
