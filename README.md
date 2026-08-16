@@ -1,410 +1,575 @@
-# FlowMind — AI-Powered Data Analytics Pipeline
+# Strata — FlowMind AI-Powered Data Analytics Pipeline
 
-FlowMind is an AI-powered data analytics pipeline that combines **Next.js**, **FastAPI**, **Snowflake**, and **Gemini AI** to ingest data, process it into curated datasets, and answer natural-language analytical questions.
+An end-to-end AI-powered data analytics pipeline that ingests raw data, processes and curates it using Snowflake, and enables users to ask natural-language questions through an interactive FlowMind dashboard.
 
-The project is designed to make data analysis easier by allowing users to ask questions such as:
+The project combines a **Next.js frontend**, **FastAPI backend**, **Snowflake data warehouse**, and **AI agents** to create a complete data pipeline from ingestion to analytics.
 
-* What is the total sales?
-* What is the average sales?
-* What is the highest sales?
-* How many records are in the sales table?
-* Show me the top 5 sales.
-* What are the total sales by category?
+---
 
-The system converts natural-language questions into safe **SELECT-only SQL queries**, executes them against Snowflake, and returns human-readable answers.
+## 🚀 Project Overview
+
+Strata is the backend data pipeline and API layer, while **FlowMind** is the frontend analytics workspace.
+
+The system follows this flow:
+
+**CSV Data → Ingestion → RAW Layer → Processing & Curation → CURATED Layer → AI Analytics → Monitoring**
+
+Users can upload datasets, transform raw data into trusted datasets, ask business questions in natural language, and monitor pipeline health from a single dashboard.
+
+### Example Questions
+
+Users can ask questions such as:
+
+* What are the top 5 customers by revenue?
+* Which products generated the highest sales?
+* Which month had the highest sales?
+* What are the biggest changes in the dataset?
+* What is the total sales amount?
+
+The AI analytics layer converts natural-language questions into analytical queries and returns results in an analyst-friendly format.
+
+---
 
 ## 🏗️ Architecture
 
-![FlowMind Architecture](docs/architecture.png)
+The overall architecture is designed as an end-to-end data pipeline.
 
-## Architecture
+![Strata / FlowMind Architecture](docs/architecture.png)
+
+### Architecture Flow
 
 ```text
-User
-  │
-  ▼
-Next.js Frontend
-  │
-  │ HTTP / JSON
-  ▼
-FastAPI Backend
-  │
-  ├── AI Query Generation
-  │       │
-  │       ▼
-  │    Gemini AI
-  │
-  ├── Security Validation
-  │
-  ├── Audit Logging
-  │
-  └── Snowflake Utilities
-          │
-          ▼
-       Snowflake
-          │
-          ▼
-   CURATED Data
+                    ┌─────────────────────┐
+                    │       User          │
+                    │   FlowMind UI       │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │    Next.js Frontend │
+                    │ Dashboard & Analytics│
+                    └──────────┬──────────┘
+                               │ REST API
+                               ▼
+                    ┌─────────────────────┐
+                    │   FastAPI Backend   │
+                    │    API Bridge       │
+                    └──────────┬──────────┘
+                               │
+              ┌────────────────┼────────────────┐
+              ▼                ▼                ▼
+       ┌────────────┐   ┌────────────┐   ┌────────────┐
+       │ Ingestion  │   │  Curation  │   │ AI Analyst │
+       │   Agent    │   │   Agent    │   │    Agent   │
+       └─────┬──────┘   └─────┬──────┘   └─────┬──────┘
+             │                │                │
+             └────────────────┼────────────────┘
+                              ▼
+                    ┌─────────────────────┐
+                    │      Snowflake      │
+                    │                     │
+                    │ RAW → CURATED       │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │ Monitoring & Audit  │
+                    └─────────────────────┘
 ```
 
-## Technology Stack
+---
 
-### Frontend
+# 🖥️ Frontend
+
+The FlowMind frontend provides a modern dashboard for managing the complete data pipeline.
+
+## Dashboard
+
+The overview dashboard provides a high-level view of the pipeline, including data sources, curated datasets, processed rows, pipeline health, and the overall pipeline flow.
+
+![FlowMind Dashboard](docs/frontend-overview.png)
+
+## Data Ingestion
+
+Users can upload CSV datasets through the ingestion interface.
+
+The ingestion workflow includes:
+
+* CSV file upload
+* File format validation
+* Column type inference
+* RAW schema loading
+* Audit log registration
+* AI-assisted data profiling
+
+![Data Ingestion](docs/frontend-ingestion.png)
+
+## Data Processing
+
+The processing page allows users to select RAW datasets and run the curation workflow.
+
+The curation process is responsible for:
+
+* Data validation
+* Type validation
+* Data cleaning
+* Quality checks
+* Rejected-row handling
+* RAW → CURATED transformation
+
+![Data Processing](docs/frontend-processing.png)
+
+## AI Analytics
+
+The AI Analytics page allows users to interact with their curated data using natural language.
+
+The workflow converts a business question into an analytical query and returns an analyst-ready answer.
+
+![AI Analytics](docs/frontend-ai-analytics.png)
+
+## Pipeline Monitoring
+
+The monitoring dashboard provides visibility into:
+
+* Warehouse connectivity
+* Data quality
+* Pipeline confidence
+* Anomalies
+* Audit history
+* Agentic monitoring
+
+![Pipeline Monitoring](docs/frontend-monitoring.png)
+
+---
+
+# ⚙️ Backend
+
+The backend is built using **FastAPI** and acts as the API bridge between the FlowMind frontend, AI agents, and Snowflake.
+
+## FastAPI API Documentation
+
+The backend provides interactive Swagger/OpenAPI documentation.
+
+![FastAPI API Documentation](docs/backend-api.png)
+
+## API Schemas
+
+The API exposes structured request and response schemas for ingestion, curation, and natural-language queries.
+
+![FastAPI API Schemas](docs/backend-api-schemas.png)
+
+---
+
+# 🔌 API Reference
+
+| Method | Endpoint                          | Description                                |
+| ------ | --------------------------------- | ------------------------------------------ |
+| GET    | `/api/health`                     | Check backend and Snowflake connectivity   |
+| GET    | `/api/tables`                     | List tables from RAW or CURATED schema     |
+| GET    | `/api/tables/{table_name}/schema` | Get table columns and data types           |
+| GET    | `/api/tables/{table_name}/sample` | Get sample rows                            |
+| POST   | `/api/ingest`                     | Upload and ingest a CSV dataset            |
+| POST   | `/api/curate`                     | Transform RAW data into CURATED data       |
+| POST   | `/api/query`                      | Ask a natural-language analytical question |
+| GET    | `/api/audit`                      | View recent ingestion history              |
+| GET    | `/api/metrics`                    | Get dashboard pipeline metrics             |
+| GET    | `/api/monitor/quick`              | Get a fast pipeline health snapshot        |
+| GET    | `/api/monitor/full`               | Run detailed agentic monitoring            |
+
+---
+
+# 🗄️ Data Pipeline
+
+The pipeline uses two main Snowflake schemas.
+
+### RAW
+
+The RAW layer contains the original ingested datasets.
+
+```text
+CSV
+ ↓
+Ingestion Agent
+ ↓
+Snowflake RAW
+```
+
+### CURATED
+
+The CURATED layer contains cleaned and validated datasets ready for analytics.
+
+```text
+RAW
+ ↓
+Curation Agent
+ ↓
+Validation
+ ↓
+Quality Checks
+ ↓
+Snowflake CURATED
+```
+
+### Analytics
+
+The AI analytics layer works with curated datasets.
+
+```text
+User Question
+      ↓
+AI Analyst
+      ↓
+SQL / Analytical Query
+      ↓
+Snowflake CURATED
+      ↓
+Result
+      ↓
+Analyst-ready Answer
+```
+
+---
+
+# 🤖 AI Features
+
+The project uses AI agents to assist with different stages of the pipeline.
+
+### AI-Assisted Ingestion
+
+The ingestion agent can inspect uploaded datasets and provide recommendations related to the data.
+
+### AI-Assisted Curation
+
+The curation workflow assists with validating and transforming raw datasets into trusted curated datasets.
+
+### Natural-Language Analytics
+
+Users can ask questions using normal business language instead of manually writing SQL.
+
+### Agentic Monitoring
+
+The monitoring layer can analyze pipeline health, quality signals, anomalies, and audit information.
+
+---
+
+# 🛠️ Tech Stack
+
+## Frontend
 
 * Next.js
 * React
 * TypeScript
 * Tailwind CSS
+* shadcn/ui
 * Recharts
 * Axios
-* shadcn/ui components
 
-### Backend
+## Backend
 
 * Python
 * FastAPI
 * Uvicorn
-* LangChain
-* Gemini AI
 * Snowflake Connector
+* AI / Agent Frameworks
 
-### Database
+## Data Platform
 
 * Snowflake
 * RAW schema
 * CURATED schema
+* Snowflake stage
+* Audit tables
 
-## Project Structure
+## AI
+
+* Gemini / Google AI
+* AI-assisted ingestion
+* AI-assisted curation
+* Natural-language analytics
+* Agentic monitoring
+
+---
+
+# 📁 Project Structure
 
 ```text
-FlowMind-project/
+strata-project/
 │
 ├── backend/
 │   ├── app/
 │   │   ├── agent_ingest.py
-│   │   ├── audit.py
 │   │   ├── curated_agent.py
-│   │   ├── gpt_utils.py
-│   │   ├── langchain_utils.py
 │   │   ├── openai_agent.py
-│   │   ├── security_utils.py
-│   │   └── snowflake_utils.py
+│   │   ├── langchain_utils.py
+│   │   ├── snowflake_utils.py
+│   │   └── ...
 │   │
 │   ├── main.py
 │   ├── requirements.txt
-│   └── .env.example
+│   ├── .env.example
+│   └── venv/
 │
 ├── frontend/
-│   ├── app/
-│   │   ├── layout.tsx
-│   │   ├── page.tsx
-│   │   └── globals.css
-│   │
-│   ├── components/
-│   ├── lib/
-│   │   ├── api.ts
-│   │   └── utils.ts
+│   ├── src/
+│   │   ├── pages/
+│   │   ├── components/
+│   │   ├── api/
+│   │   └── ...
 │   │
 │   ├── package.json
 │   └── .env.example
+│
+├── docs/
+│   ├── architecture.png
+│   ├── frontend-overview.png
+│   ├── frontend-ingestion.png
+│   ├── frontend-processing.png
+│   ├── frontend-ai-analytics.png
+│   ├── frontend-monitoring.png
+│   ├── backend-api.png
+│   └── backend-api-schemas.png
 │
 ├── .gitignore
 └── README.md
 ```
 
-## Core Features
+> Do not commit `.env`, passwords, API keys, Snowflake credentials, or other secrets to GitHub.
 
-### 1. Data Ingestion
+---
 
-The backend supports loading data into the Snowflake pipeline and processing it through the configured ingestion workflow.
+# ❄️ Snowflake Setup
 
-### 2. Data Curation
+Before starting the backend, create the required Snowflake schemas and stage.
 
-Raw data can be processed into the `CURATED` schema for analytics.
+Open a Snowflake worksheet and run:
 
-### 3. AI-Powered Analytics
+```sql
+CREATE SCHEMA IF NOT EXISTS RAW;
 
-Users can ask questions in natural language.
+CREATE SCHEMA IF NOT EXISTS CURATED;
 
-For example:
-
-```text
-What is the total sales?
+CREATE STAGE IF NOT EXISTS CSV_STAGE;
 ```
 
-The AI identifies the relevant table and column, generates a safe SQL query, executes it, and returns the result.
+The project creates the `LOAD_AUDIT` table automatically during ingestion.
 
-### 4. SQL Security
+Make sure the Snowflake user has the required permissions to:
 
-The AI query workflow is restricted to **SELECT statements**.
+* Use the database
+* Use the warehouse
+* Use RAW schema
+* Use CURATED schema
+* Create tables
+* Create/use stages
+* Insert and query data
 
-The system is designed to prevent:
+---
 
-* INSERT
-* UPDATE
-* DELETE
-* CREATE
-* DROP
-* ALTER
-* Administrative SQL commands
+# 🐍 Backend Setup
 
-### 5. Intelligent Column Matching
+## 1. Open PowerShell
 
-Natural-language terms are matched against available database columns.
+Navigate to the project:
 
-For example:
-
-```text
-sales
+```powershell
+cd "C:\Users\durga manikanta\Downloads\flowmind-strata-redesign\strata-project"
 ```
 
-can be matched to:
-
-```text
-SALES
-```
-
-The system also uses schema and sample-data information to improve column matching.
-
-### 6. Audit Logging
-
-The backend records query-related audit information such as:
-
-* Timestamp
-* Query hash
-* Input length
-* Result type
-* Client IP
-
-### 7. Error Handling
-
-The pipeline includes fallback handling for situations such as:
-
-* AI quota exhaustion
-* Invalid table references
-* Missing tables
-* Snowflake query errors
-* Schema/sample-data retrieval failures
-
-## Snowflake Configuration
-
-The application uses Snowflake as the data warehouse.
-
-The current analytics workflow uses the `CURATED` schema.
-
-Example environment configuration:
-
-```text
-SNOWFLAKE_ACCOUNT=your_account
-SNOWFLAKE_USER=your_username
-SNOWFLAKE_PASSWORD=your_password
-SNOWFLAKE_DATABASE=your_database
-SNOWFLAKE_SCHEMA=CURATED
-SNOWFLAKE_WAREHOUSE=your_warehouse
-SNOWFLAKE_ROLE=your_role
-```
-
-AI configuration should be stored in the backend environment file and **must never be committed to GitHub**.
-
-Use `.env.example` as the template.
-
-## Backend Setup
-
-Open PowerShell in the project directory:
+## 2. Go to the backend
 
 ```powershell
 cd backend
 ```
 
-Create and activate the virtual environment:
+## 3. Create a virtual environment
+
+If you do not already have one:
 
 ```powershell
 python -m venv venv
+```
+
+## 4. Activate the virtual environment
+
+On Windows PowerShell:
+
+```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+If PowerShell blocks the activation script:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+```
+
+Then:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+You should see:
+
+```text
+(venv)
+```
+
+in your terminal.
+
+## 5. Install dependencies
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-Create your local environment file:
+## 6. Create the environment file
 
-```powershell
-copy .env.example .env
+Copy:
+
+```text
+.env.example
 ```
 
-Add your actual Snowflake and AI credentials to `.env`.
+to:
 
-Start the backend:
+```text
+.env
+```
+
+Then update `.env` with your own credentials.
+
+Example:
+
+```env
+# --- Google AI ---
+GOOGLE_API_KEY=your_google_api_key_here
+
+# --- Snowflake ---
+SNOWFLAKE_ACCOUNT=your_account
+SNOWFLAKE_USER=your_username
+SNOWFLAKE_PASSWORD=your_password
+SNOWFLAKE_DATABASE=STRATA_DB
+SNOWFLAKE_WAREHOUSE=STRATA_WH
+SNOWFLAKE_SCHEMA=PUBLIC
+SNOWFLAKE_STAGE=CSV_STAGE
+
+# --- API ---
+ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+```
+
+**Never upload your real `.env` file to GitHub.**
+
+## 7. Start the backend
+
+From the `backend` directory:
 
 ```powershell
 uvicorn main:app --reload --port 8000
 ```
 
-Backend:
+A successful startup should show:
 
 ```text
-http://127.0.0.1:8000
+Uvicorn running on http://127.0.0.1:8000
+Application startup complete.
 ```
 
-Swagger API documentation:
+---
+
+# 🔎 Test the Backend
+
+Open:
 
 ```text
-http://127.0.0.1:8000/docs
+http://localhost:8000/docs
 ```
 
-## Frontend Setup
+This opens the FastAPI Swagger interface.
 
-Open another terminal from the project root:
+You can also check the health endpoint:
+
+```text
+http://localhost:8000/api/health
+```
+
+The API should return a successful response when the backend and Snowflake connection are working.
+
+---
+
+# ⚛️ Frontend Setup
+
+Open a **second PowerShell terminal**.
+
+Navigate to the frontend:
 
 ```powershell
-cd frontend
+cd "C:\Users\durga manikanta\Downloads\flowmind-strata-redesign\strata-project\frontend"
 ```
 
-Install dependencies:
+## 1. Install dependencies
 
 ```powershell
 npm install
 ```
 
-Create the local environment file:
+## 2. Create the frontend environment file
 
-```powershell
-copy .env.example .env.local
+Copy:
+
+```text
+.env.example
 ```
 
-Start the development server:
+to:
+
+```text
+.env
+```
+
+Set the backend URL:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+```
+
+> Use the environment variable name already defined by your frontend project if your `api` configuration uses a different name.
+
+## 3. Start the frontend
 
 ```powershell
 npm run dev
 ```
 
-Frontend:
+The frontend should start at:
 
 ```text
 http://localhost:3000
 ```
 
-## API Endpoints
+Open that URL in your browser.
 
-| Method | Endpoint                     | Purpose                                   |
-| ------ | ---------------------------- | ----------------------------------------- |
-| GET    | `/api/health`                | Check backend and database connectivity   |
-| GET    | `/api/metrics`               | Retrieve pipeline metrics                 |
-| GET    | `/api/tables`                | List available tables                     |
-| GET    | `/api/tables/{table}/schema` | Get table schema                          |
-| GET    | `/api/tables/{table}/sample` | Get sample records                        |
-| POST   | `/api/ingest`                | Ingest data                               |
-| POST   | `/api/curate`                | Process raw data into curated data        |
-| POST   | `/api/query`                 | Ask a natural-language analytics question |
-| GET    | `/api/audit`                 | Retrieve audit information                |
-| GET    | `/api/monitor/quick`         | Pipeline health snapshot                  |
-| GET    | `/api/monitor/full`          | Detailed pipeline monitoring              |
+---
 
-## Example AI Query
+# ▶️ Running the Complete Project
 
-Request:
+You need **two terminals**.
 
-```json
-{
-  "question": "What is the total sales?"
-}
-```
-
-The system generates a safe analytical query against the curated dataset and returns a human-readable answer.
-
-## Tested Analytics
-
-The current Snowflake dataset successfully returned the following results during testing.
-
-### Total Sales
-
-```text
-$1,565,804.26
-```
-
-### Average Sales
-
-```text
-$265.35
-```
-
-### Highest Sales
-
-```text
-$9,099.93
-```
-
-### Total Records
-
-```text
-5,901
-```
-
-### Top 5 Sales
-
-| Rank | Customer      |     Sales |
-| ---: | ------------- | --------: |
-|    1 | Bill Shonely  | $9,099.93 |
-|    2 | Hunter Lopez  | $5,517.97 |
-|    3 | Andy Reiter   | $5,455.96 |
-|    4 | Daniel Raglin | $5,399.91 |
-|    5 | Todd Sumrall  | $5,234.96 |
-
-### Sales by Category
-
-| Category        | Total Sales |
-| --------------- | ----------: |
-| Office Supplies | $643,707.61 |
-| Technology      | $470,588.02 |
-| Furniture       | $451,508.63 |
-
-## Security
-
-Sensitive configuration files are excluded from version control.
-
-The repository ignores:
-
-```text
-.env
-.env.local
-backend/.env
-frontend/.env
-venv/
-node_modules/
-.next/
-__pycache__/
-*.pyc
-*.tsbuildinfo
-```
-
-**Never commit API keys, passwords, Snowflake credentials, or other secrets to GitHub.**
-
-Use:
-
-```text
-backend/.env.example
-frontend/.env.example
-```
-
-to document the required environment variables without exposing their values.
-
-## Development Workflow
-
-Start the backend:
+### Terminal 1 — Backend
 
 ```powershell
-cd backend
+cd "C:\Users\durga manikanta\Downloads\flowmind-strata-redesign\strata-project\backend"
+
 .\venv\Scripts\Activate.ps1
+
 uvicorn main:app --reload --port 8000
 ```
 
-Start the frontend in a second terminal:
+### Terminal 2 — Frontend
 
 ```powershell
-cd frontend
+cd "C:\Users\durga manikanta\Downloads\flowmind-strata-redesign\strata-project\frontend"
+
 npm run dev
 ```
 
@@ -414,46 +579,233 @@ Then open:
 http://localhost:3000
 ```
 
-The frontend communicates with the FastAPI backend running on port `8000`.
+---
 
-## Project Status
+# 🔄 End-to-End Workflow
 
-The core pipeline is currently functional and tested.
+Once both applications are running:
 
-Verified functionality includes:
+### Step 1 — Upload Data
 
-* FastAPI backend startup
-* Snowflake connectivity
-* Curated dataset access
-* Natural-language analytics
-* AI-generated SELECT queries
-* Query execution
-* Human-readable result generation
-* Record counting
-* Aggregations
-* Maximum-value analysis
-* Top-N analysis
-* Category-level aggregation
-* Audit logging
-* SQL security restrictions
-* Next.js frontend
-* Backend/frontend communication
+Open the **Ingestion** page and upload a CSV file.
 
-## Future Improvements
+```text
+CSV File
+   ↓
+File Validation
+   ↓
+AI Profiling
+   ↓
+RAW Schema
+```
 
-Potential future enhancements include:
+### Step 2 — Process Data
 
-* More advanced analytical visualizations
-* Additional data-quality checks
-* Query-result caching
-* Improved AI quota/error handling
-* More sophisticated pipeline monitoring
-* Production deployment
+Go to **Processing**.
+
+Select the RAW dataset and run curation.
+
+```text
+RAW Dataset
+   ↓
+Validation
+   ↓
+Cleaning
+   ↓
+Quality Checks
+   ↓
+CURATED Dataset
+```
+
+### Step 3 — Ask Questions
+
+Open **AI Analytics**.
+
+Ask a business question such as:
+
+```text
+What are the top 5 customers by revenue?
+```
+
+The system analyzes the curated dataset and returns the result.
+
+### Step 4 — Monitor the Pipeline
+
+Open **Monitoring** to check:
+
+* Connection status
+* Quality score
+* Anomalies
+* Audit records
+* Pipeline confidence
+* Agentic monitoring
+
+---
+
+# 📊 Example Analytical Result
+
+For example, the system can answer questions such as:
+
+```text
+What are the top 5 sales transactions?
+```
+
+and return information such as:
+
+```text
+1. $9,099.93 — Bill Shonely
+2. $5,517.97 — Hunter Lopez
+3. $5,455.96 — Andy Reiter
+4. $5,399.91 — Daniel Raglin
+5. $5,234.96 — Todd Sumrall
+```
+
+The actual results depend on the dataset loaded into Snowflake.
+
+---
+
+# 🔐 Security
+
+Sensitive credentials should never be committed to GitHub.
+
+The following files should remain local:
+
+```text
+.env
+```
+
+The repository should contain only:
+
+```text
+.env.example
+```
+
+with placeholder values.
+
+Example:
+
+```env
+GOOGLE_API_KEY=your_google_api_key_here
+SNOWFLAKE_ACCOUNT=...
+SNOWFLAKE_USER=...
+SNOWFLAKE_PASSWORD=...
+```
+
+If a real API key or password is accidentally committed, revoke or rotate the credential immediately and remove the secret from the Git history before pushing the repository again.
+
+---
+
+# 🌐 Deployment
+
+The project can be deployed using separate frontend and backend services.
+
+## Frontend
+
+Possible hosting platforms:
+
+* Vercel
+* Netlify
+
+Build command:
+
+```bash
+npm run build
+```
+
+The frontend environment variable should point to the deployed backend API.
+
+## Backend
+
+Possible hosting platforms:
+
+* Render
+* Railway
+
+Example start command:
+
+```bash
+uvicorn main:app --host 0.0.0.0 --port $PORT
+```
+
+Set the required environment variables in the hosting platform.
+
+For production deployment, update:
+
+```env
+ALLOWED_ORIGINS=https://your-frontend-domain.com
+```
+
+Do not use development credentials in production.
+
+---
+
+# 📌 Key Features
+
+* 📂 CSV data ingestion
+* 🤖 AI-assisted ingestion
+* ❄️ Snowflake RAW data layer
+* 🧹 Data validation and cleaning
+* 🔄 RAW → CURATED transformation
+* 🗃️ Curated analytical datasets
+* 💬 Natural-language data queries
+* 🧠 AI-powered analytics
+* 📊 Pipeline metrics
+* 🔍 Data quality monitoring
+* 🚨 Anomaly monitoring
+* 📜 Audit trail
+* ⚡ FastAPI REST API
+* 📖 Interactive Swagger API documentation
+* 🖥️ Modern analytics dashboard
+
+---
+
+# 🎯 Project Goals
+
+The goal of Strata / FlowMind is to simplify the data analytics workflow by combining data engineering, cloud data warehousing, AI, and business intelligence into one application.
+
+Instead of manually moving between different tools, analysts can:
+
+```text
+Upload Data
+     ↓
+Clean & Curate
+     ↓
+Store in Snowflake
+     ↓
+Ask Questions
+     ↓
+Generate Insights
+     ↓
+Monitor Pipeline
+```
+
+---
+
+# 📚 Future Improvements
+
+Potential future improvements include:
+
 * Role-based authentication
-* Additional Snowflake data sources
+* Scheduled data pipelines
+* Additional file formats such as Excel and JSON
+* Advanced data quality rules
+* More visualization types
+* Query history
+* Saved analytical questions
+* Automated pipeline scheduling
+* Production monitoring
+* Cloud deployment
+* More advanced AI agents
+* Automated anomaly detection
 
-## Author
+---
 
-Built as a data engineering and AI analytics project demonstrating:
+# 👨‍💻 Project
 
-**Python • FastAPI • Snowflake • SQL • Gemini AI • Next.js • TypeScript • Data Analytics**
+**Strata / FlowMind — AI-Powered Data Analytics Pipeline**
+
+Built with:
+
+**Next.js + React + FastAPI + Python + Snowflake + AI**
+
+The project demonstrates an end-to-end approach to modern data analytics, combining data ingestion, transformation, cloud data warehousing, AI-powered analytics, and pipeline monitoring in a single application.
