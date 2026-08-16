@@ -34,7 +34,7 @@ The AI analytics layer converts natural-language questions into analytical queri
 
 The overall architecture is designed as an end-to-end data pipeline.
 
-![Strata / FlowMind Architecture](docs/architecture.png)
+![Strata / FlowMind Architecture](./docs/architecture.png)
 
 ### Architecture Flow
 
