@@ -13,6 +13,10 @@ The project is designed to make data analysis easier by allowing users to ask qu
 
 The system converts natural-language questions into safe **SELECT-only SQL queries**, executes them against Snowflake, and returns human-readable answers.
 
+## 🏗️ Architecture
+
+![FlowMind Architecture](docs/architecture.png)
+
 ## Architecture
 
 ```text
